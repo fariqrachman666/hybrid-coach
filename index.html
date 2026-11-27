@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0f172a" />
   <title>HybridCoach — Evidence-Based Workout & Gear PWA</title>
   <link rel="manifest" href="./manifest.json" />
-  <link id="apple-icon" rel="apple-touch-icon" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2964/2964514.png" />
   <style>
     :root {
       --bg: #0f172a;
@@ -45,7 +45,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -96,7 +95,6 @@
       background: rgba(168, 85, 247, 0.15);
     }
 
-    /* Layout & Cards */
     main {
       padding: 16px;
     }
@@ -143,7 +141,6 @@
       margin-top: 2px;
     }
 
-    /* Banners & Alerts */
     .alert-box {
       border-radius: 12px;
       padding: 12px 14px;
@@ -170,7 +167,6 @@
       color: #bbf7d0;
     }
 
-    /* Controls & Inputs */
     .row {
       display: flex;
       gap: 8px;
@@ -240,7 +236,6 @@
       border-color: var(--primary);
     }
 
-    /* Readiness Selector */
     .readiness-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -263,7 +258,6 @@
       border-color: var(--primary);
     }
 
-    /* Set Table inside Exercise Card */
     .set-list {
       margin-top: 10px;
       display: flex;
@@ -332,7 +326,6 @@
       border-color: var(--success);
     }
 
-    /* Science Tooltip Box */
     .science-note {
       display: none;
       margin-top: 8px;
@@ -348,7 +341,6 @@
       display: block;
     }
 
-    /* Rest Timer Floating Bar */
     .timer-bar {
       position: fixed;
       bottom: calc(68px + var(--safe-bottom));
@@ -371,7 +363,6 @@
       display: flex;
     }
 
-    /* Progress Bars (Volume) */
     .vol-item {
       margin-bottom: 12px;
     }
@@ -403,7 +394,6 @@
       background: var(--success);
     }
 
-    /* HR Grid */
     .hr-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -430,7 +420,6 @@
       color: var(--text-muted);
     }
 
-    /* Gear Checklist */
     .gear-item {
       display: flex;
       align-items: center;
@@ -462,7 +451,6 @@
       color: var(--text-muted);
     }
 
-    /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -519,7 +507,6 @@
     <section id="tab-workout" class="tab-panel active">
       <div id="dynamic-banners"></div>
 
-      <!-- Daily Readiness Check-In -->
       <div class="card">
         <div class="row space-between">
           <div>
@@ -535,7 +522,6 @@
         </div>
       </div>
 
-      <!-- Exercise List Container -->
       <div id="workout-list"></div>
 
       <button class="btn-success" onclick="completeWorkout()">✓ Selesaikan Sesi & Evaluasi Progres</button>
@@ -543,7 +529,6 @@
 
     <!-- TAB 2: VOLUME & HR -->
     <section id="tab-progress" class="tab-panel">
-      <!-- HR Zone Calculator -->
       <div class="card">
         <div class="row space-between">
           <div>
@@ -561,7 +546,6 @@
         </p>
       </div>
 
-      <!-- Fractional Weekly Volume -->
       <div class="card">
         <div class="row space-between" style="margin-bottom: 10px;">
           <div>
@@ -573,7 +557,6 @@
         <div id="volume-bars"></div>
       </div>
 
-      <!-- Recent Logs -->
       <div class="card">
         <div class="card-title" style="margin-bottom: 8px;">Riwayat Sesi & Progresi</div>
         <div id="history-list" style="font-size: 0.82rem; color: var(--text-muted);">Belum ada sesi selesai.</div>
@@ -582,7 +565,6 @@
 
     <!-- TAB 3: GEAR CHECKLIST -->
     <section id="tab-gear" class="tab-panel">
-      <!-- Concurrent Training & Taper Sync -->
       <div class="card">
         <div class="card-title">Sinkronisasi Outdoor & Tapering</div>
         <div class="card-sub" style="margin-bottom: 10px;">
@@ -598,7 +580,6 @@
         <div id="taper-status-text" style="font-size: 0.78rem; margin-top: 8px; color: var(--primary);"></div>
       </div>
 
-      <!-- Reusable Gear Checklist -->
       <div class="card">
         <div class="row space-between" style="margin-bottom: 10px;">
           <div>
@@ -616,10 +597,9 @@
         <div id="gear-list"></div>
       </div>
 
-      <!-- Data Backup -->
       <div class="card">
         <div class="card-title" style="font-size:0.9rem; margin-bottom:6px;">Penyimpanan Offline & Cadangan</div>
-        <div class="card-sub" style="margin-bottom:10px;">Data tersimpan otomatis di perangkat (LocalStorage).</div>
+        <div class="card-sub" style="margin-bottom:10px;">Data tersimpan otomatis di perangkat & Cloud Firestore.</div>
         <div class="row">
           <button class="btn-ghost btn-sm" onclick="exportData()">Ekspor JSON</button>
           <button class="btn-ghost btn-sm" onclick="resetAllApp()">Reset Default</button>
@@ -628,7 +608,6 @@
     </section>
   </main>
 
-  <!-- Floating Rest Timer -->
   <div class="timer-bar" id="timer-bar">
     <div>
       <div style="font-size:0.72rem; opacity:0.9;">Istirahat Antar-Set • Pantau HR ≤ <span id="timer-hr-target">123</span> bpm</div>
@@ -640,7 +619,6 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="switchTab('workout', this)">
       <span class="nav-icon">🏋️</span>
@@ -657,30 +635,6 @@
   </nav>
 
   <script>
-    // ==========================================
-    // 1. PWA MANIFEST & ICON GENERATOR (SINGLE FILE)
-    // ==========================================
-    (function setupPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0f172a"/><path d="M136 256h240M176 196v120M336 196v120M116 216v80M396 216v80" stroke="#38bdf8" stroke-width="32" stroke-linecap="round"/></svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
-      document.getElementById('apple-icon').href = iconUrl;
-
-      const manifest = {
-        name: 'HybridCoach — Workout & Gear PWA',
-        short_name: 'HybridCoach',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0f172a',
-        theme_color: '#0f172a',
-        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
-    })();
-
-    // ==========================================
-    // 2. DEFAULT PROGRAM & STATE (EVIDENCE-BASED)
-    // ==========================================
     const STORAGE_KEY = 'hybrid_coach_pwa_v1';
 
     const DEFAULT_STATE = {
@@ -688,7 +642,7 @@
       nextSession: 'A',
       mesocycleWeek: 1,
       sessionsCompletedInWeek: 0,
-      readiness: 'optimal', // 'optimal' | 'moderate' | 'low'
+      readiness: 'optimal',
       outdoorDate: '',
       lastCoachSummary: null,
       weeklyVolume: {
@@ -706,7 +660,7 @@
           id: 'a_quads',
           session: 'A',
           isLower: true,
-          modality: 'dumbbell', // 3-Tier Progression
+          modality: 'dumbbell',
           name: 'Bulgarian Split Squat (+2 DB 5kg)',
           primary: 'quads',
           secondary: ['hamstrings_glutes'],
@@ -721,7 +675,7 @@
           id: 'a_push',
           session: 'A',
           isLower: false,
-          modality: 'bodyweight', // Leverage Ladder
+          modality: 'bodyweight',
           name: 'Horizontal Push (Chest)',
           primary: 'chest',
           secondary: ['arms_core', 'shoulders'],
@@ -910,7 +864,7 @@
     };
 
     let state = loadState();
-    let currentLogs = {}; // Temporary set inputs for active session
+    let currentLogs = {};
 
     function loadState() {
       try {
@@ -928,9 +882,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // ==========================================
-    // 3. SCIENTIFIC CALCULATORS (HR, TAPER, VOLUME)
-    // ==========================================
     function getHrZones(age) {
       const hrMax = Math.round(208 - 0.7 * (age || 26));
       return {
@@ -957,7 +908,7 @@
     function getEffectiveSets(ex) {
       let sets = ex.baseSets;
       if (ex.modality === 'dumbbell' && ex.tier >= 3) sets += 1;
-      if (state.mesocycleWeek === 5) return 2; // Auto-Deload
+      if (state.mesocycleWeek === 5) return 2;
       if (state.readiness === 'low') sets = Math.max(2, sets - 1);
       const taper = getTaperStatus();
       if (taper.active && ex.isLower) {
@@ -966,9 +917,6 @@
       return sets;
     }
 
-    // ==========================================
-    // 4. RENDERING FUNCTIONS
-    // ==========================================
     function renderAll() {
       renderHeaderAndBanners();
       renderWorkoutTab();
@@ -984,12 +932,10 @@
       document.getElementById('hr-rest-badge').textContent = `Rest HR ≤ ${hr.restTarget} bpm`;
       document.getElementById('timer-hr-target').textContent = hr.restTarget;
 
-      // Readiness buttons
       document.querySelectorAll('.readiness-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.level === state.readiness);
       });
 
-      // Dynamic Banners
       const bannerEl = document.getElementById('dynamic-banners');
       let html = '';
 
@@ -1179,9 +1125,6 @@
       `).join('');
     }
 
-    // ==========================================
-    // 5. INTERACTIONS & COACHING ENGINE
-    // ==========================================
     function switchTab(tabName, btnEl) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
@@ -1232,13 +1175,11 @@
 
         completedSetsTotal += doneLogs.length;
 
-        // 1. Update Fractional Set Volume (Primary 1.0, Secondary 0.5)
         state.weeklyVolume[ex.primary] = (state.weeklyVolume[ex.primary] || 0) + doneLogs.length;
         (ex.secondary || []).forEach(sec => {
           state.weeklyVolume[sec] = (state.weeklyVolume[sec] || 0) + doneLogs.length * 0.5;
         });
 
-        // 2. Evaluate Double Progression / Leverage Ladder (Skip during Deload/Taper)
         const taper = getTaperStatus();
         if (state.mesocycleWeek < 5 && !(taper.active && ex.isLower)) {
           const isBw = ex.modality === 'bodyweight';
@@ -1275,7 +1216,6 @@
         note: upgrades.length > 0 ? upgrades.join(', ') : 'Progresi repetisi stabil'
       });
 
-      // Rotate A <-> B and advance mesocycle every 3 sessions
       state.nextSession = state.nextSession === 'A' ? 'B' : 'A';
       state.sessionsCompletedInWeek += 1;
       if (state.sessionsCompletedInWeek >= 3) {
@@ -1355,9 +1295,6 @@
       }
     }
 
-    // ==========================================
-    // 6. REST TIMER ENGINE
-    // ==========================================
     let timerInterval = null;
     let remainingSec = 0;
 
@@ -1394,7 +1331,7 @@
       document.getElementById('timer-display').textContent = `${m}:${s}`;
     }
 
-   // Initial Render
+    // Initial Render
     renderAll();
   </script>
 
