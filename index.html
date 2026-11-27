@@ -214,8 +214,14 @@
 
     .btn-sm {
       padding: 6px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       border-radius: 8px;
+    }
+
+    .btn-tempo-active {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--primary);
+      border: 1px solid var(--primary);
     }
 
     input[type="number"],
@@ -256,6 +262,42 @@
       background: rgba(56, 189, 248, 0.15);
       color: var(--primary);
       border-color: var(--primary);
+    }
+
+    .tempo-live-box {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tempo-live-box.active {
+      display: flex;
+    }
+
+    .tempo-phase-pill {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+    }
+
+    .tempo-phase-pill.hold {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--warning);
+    }
+
+    .tempo-phase-pill.up {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--success);
     }
 
     .set-list {
@@ -339,6 +381,13 @@
 
     .science-note.open {
       display: block;
+    }
+
+    .smartwatch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
     }
 
     .timer-bar {
@@ -524,6 +573,27 @@
 
       <div id="workout-list"></div>
 
+      <!-- LOG SMARTWATCH -->
+      <div class="card">
+        <div class="row space-between">
+          <div>
+            <div class="card-title" style="font-size: 0.92rem;">⌚ Log Smartwatch (Opsional)</div>
+            <div class="card-sub">Catat durasi & rata-rata HR sesi untuk menghitung Session Load</div>
+          </div>
+          <span class="badge" id="live-load-badge">Load: —</span>
+        </div>
+        <div class="smartwatch-grid">
+          <div class="input-wrap">
+            <label for="session-duration">Durasi Sesi (Menit)</label>
+            <input type="number" id="session-duration" min="5" max="240" placeholder="cth: 45" oninput="updateSmartwatchPreview()" />
+          </div>
+          <div class="input-wrap">
+            <label for="session-avghr">Rata-rata HR (bpm)</label>
+            <input type="number" id="session-avghr" min="50" max="210" placeholder="cth: 118" oninput="updateSmartwatchPreview()" />
+          </div>
+        </div>
+      </div>
+
       <button class="btn-success" onclick="completeWorkout()">✓ Selesaikan Sesi & Evaluasi Progres</button>
     </section>
 
@@ -660,8 +730,15 @@
           id: 'a_quads',
           session: 'A',
           isLower: true,
+          unilateral: true,
           modality: 'dumbbell',
           name: 'Bulgarian Split Squat (+2 DB 5kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Bulgarian Split Squat (+2 DB 5kg)', repRange: [10, 15], unilateral: true },
+            { name: 'Reverse Lunge (+2 DB 5kg)', repRange: [12, 18], unilateral: true },
+            { name: 'Heel-Elevated Goblet Squat (2×5kg)', repRange: [15, 25], unilateral: false }
+          ],
           primary: 'quads',
           secondary: ['hamstrings_glutes'],
           baseSets: 3,
@@ -675,8 +752,15 @@
           id: 'a_push',
           session: 'A',
           isLower: false,
+          unilateral: false,
           modality: 'bodyweight',
           name: 'Horizontal Push (Chest)',
+          swapIndex: 0,
+          alternatives: [
+            { name: null, repRange: null, unilateral: false },
+            { name: 'Close-Grip / Diamond Push-Up', repRange: [8, 15], unilateral: false },
+            { name: 'Wide-Grip Paused Push-Up', repRange: [10, 20], unilateral: false }
+          ],
           primary: 'chest',
           secondary: ['arms_core', 'shoulders'],
           baseSets: 3,
@@ -694,8 +778,15 @@
           id: 'a_pull',
           session: 'A',
           isLower: false,
+          unilateral: true,
           modality: 'dumbbell',
           name: 'Paused Single-Arm DB Row (5 kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Paused Single-Arm DB Row (5 kg)', repRange: [15, 22], unilateral: true },
+            { name: 'Chest-Supported 2-DB Row (2×5 kg)', repRange: [12, 20], unilateral: false },
+            { name: 'High-Rep Kroc DB Row (5 kg)', repRange: [18, 25], unilateral: true }
+          ],
           primary: 'back',
           secondary: ['arms_core'],
           baseSets: 3,
@@ -709,8 +800,15 @@
           id: 'a_hinge',
           session: 'A',
           isLower: true,
+          unilateral: true,
           modality: 'dumbbell',
           name: 'Single-Leg RDL (+2 DB 5kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Single-Leg RDL (+2 DB 5kg)', repRange: [10, 15], unilateral: true },
+            { name: 'Kickstand / B-Stance RDL (+2 DB 5kg)', repRange: [12, 18], unilateral: true },
+            { name: 'Hamstring Towel / Floor Slider Curl', repRange: [10, 15], unilateral: false }
+          ],
           primary: 'hamstrings_glutes',
           secondary: ['back'],
           baseSets: 3,
@@ -724,8 +822,15 @@
           id: 'a_vert',
           session: 'A',
           isLower: false,
+          unilateral: false,
           modality: 'bodyweight',
           name: 'Vertical Push (Shoulders)',
+          swapIndex: 0,
+          alternatives: [
+            { name: null, repRange: null, unilateral: false },
+            { name: 'Half-Kneeling Single-Arm DB Press (5 kg)', repRange: [12, 20], unilateral: true },
+            { name: 'Seated Arnold Press (2×5 kg)', repRange: [10, 16], unilateral: false }
+          ],
           primary: 'shoulders',
           secondary: ['arms_core'],
           baseSets: 3,
@@ -742,8 +847,15 @@
           id: 'a_acc',
           session: 'A',
           isLower: false,
+          unilateral: false,
           modality: 'dumbbell',
           name: 'Strict Lateral Raise (5 kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Strict Lateral Raise (5 kg)', repRange: [12, 20], unilateral: false },
+            { name: 'Leaning Single-Arm Lateral Raise (5 kg)', repRange: [12, 18], unilateral: true },
+            { name: '2-DB Upright Row (2×5 kg)', repRange: [15, 22], unilateral: false }
+          ],
           primary: 'shoulders',
           secondary: [],
           baseSets: 3,
@@ -759,8 +871,15 @@
           id: 'b_quads',
           session: 'B',
           isLower: true,
+          unilateral: true,
           modality: 'bodyweight',
           name: 'Unilateral Squat Progression',
+          swapIndex: 0,
+          alternatives: [
+            { name: null, repRange: null, unilateral: true },
+            { name: 'High Step-Up ke Kursi (+2 DB 5kg)', repRange: [10, 15], unilateral: true },
+            { name: 'Assisted Sissy Squat (Pegang Kusen)', repRange: [10, 16], unilateral: false }
+          ],
           primary: 'quads',
           secondary: ['hamstrings_glutes'],
           baseSets: 3,
@@ -778,8 +897,15 @@
           id: 'b_push',
           session: 'B',
           isLower: false,
+          unilateral: false,
           modality: 'dumbbell',
           name: 'DB Squeeze Floor Press (2×5 kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'DB Squeeze Floor Press (2×5 kg)', repRange: [15, 25], unilateral: false },
+            { name: 'DB Floor Fly (2×5 kg, Regangan Lebar)', repRange: [12, 18], unilateral: false },
+            { name: 'Single-Arm DB Floor Press (5 kg)', repRange: [15, 22], unilateral: true }
+          ],
           primary: 'chest',
           secondary: ['arms_core'],
           baseSets: 3,
@@ -793,8 +919,15 @@
           id: 'b_pull',
           session: 'B',
           isLower: false,
+          unilateral: false,
           modality: 'bodyweight',
           name: 'Horizontal Pull (Bodyweight)',
+          swapIndex: 0,
+          alternatives: [
+            { name: null, repRange: null, unilateral: false },
+            { name: 'Plank Renegade Row (2×5 kg)', repRange: [10, 16], unilateral: true },
+            { name: 'Prone Floor Y-T-W Raise (Jeda 2d)', repRange: [12, 18], unilateral: false }
+          ],
           primary: 'back',
           secondary: ['arms_core'],
           baseSets: 3,
@@ -811,8 +944,15 @@
           id: 'b_hinge',
           session: 'B',
           isLower: true,
+          unilateral: true,
           modality: 'dumbbell',
           name: 'Single-Leg Elevated Glute Bridge (+10kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Single-Leg Elevated Glute Bridge (+10kg)', repRange: [15, 22], unilateral: true },
+            { name: 'Single-Leg Hip Thrust di Kursi (+10kg)', repRange: [12, 18], unilateral: true },
+            { name: 'Weighted Frog Pump (+10kg)', repRange: [20, 30], unilateral: false }
+          ],
           primary: 'hamstrings_glutes',
           secondary: [],
           baseSets: 3,
@@ -826,8 +966,15 @@
           id: 'b_vert',
           session: 'B',
           isLower: false,
+          unilateral: false,
           modality: 'dumbbell',
           name: 'Dumbbell Pullover (2×5 kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Dumbbell Pullover (2×5 kg)', repRange: [12, 18], unilateral: false },
+            { name: 'Overhead Tricep Extension (5 kg)', repRange: [12, 20], unilateral: true },
+            { name: 'Incline Bench/Sofa 2-DB Row (2×5 kg)', repRange: [15, 22], unilateral: false }
+          ],
           primary: 'back',
           secondary: ['chest'],
           baseSets: 3,
@@ -841,8 +988,15 @@
           id: 'b_acc',
           session: 'B',
           isLower: false,
+          unilateral: false,
           modality: 'dumbbell',
           name: 'Rear Delt Fly + Supinated Curl (5 kg)',
+          swapIndex: 0,
+          alternatives: [
+            { name: 'Rear Delt Fly + Supinated Curl (5 kg)', repRange: [12, 20], unilateral: false },
+            { name: 'Hammer Curl + Skullcrusher (2×5 kg)', repRange: [12, 20], unilateral: false },
+            { name: 'Concentration Curl + Rear Delt (5 kg)', repRange: [10, 16], unilateral: true }
+          ],
           primary: 'arms_core',
           secondary: ['shoulders'],
           baseSets: 3,
@@ -866,11 +1020,30 @@
     let state = loadState();
     let currentLogs = {};
 
+    function mergeExercisesWithDefaults(savedExercises) {
+      if (!Array.isArray(savedExercises)) return JSON.parse(JSON.stringify(DEFAULT_STATE.exercises));
+      return DEFAULT_STATE.exercises.map(defEx => {
+        const found = savedExercises.find(s => s.id === defEx.id);
+        if (!found) return JSON.parse(JSON.stringify(defEx));
+        return {
+          ...JSON.parse(JSON.stringify(defEx)),
+          tier: found.tier ?? defEx.tier,
+          ladderIndex: found.ladderIndex ?? defEx.ladderIndex,
+          swapIndex: found.swapIndex ?? 0
+        };
+      });
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            exercises: mergeExercisesWithDefaults(parsed.exercises)
+          };
         }
       } catch (e) {
         console.error('Gagal membaca storage:', e);
@@ -915,6 +1088,47 @@
         sets = Math.max(1, Math.ceil(sets * 0.5));
       }
       return sets;
+    }
+
+    function getExerciseDisplayInfo(ex) {
+      const swapIdx = ex.swapIndex || 0;
+      const alt = ex.alternatives && ex.alternatives[swapIdx];
+      const isSwapped = swapIdx > 0 && alt && alt.name;
+
+      if (isSwapped) {
+        return {
+          name: alt.name,
+          repRange: alt.repRange,
+          unilateral: alt.unilateral ?? ex.unilateral,
+          isSwapped: true
+        };
+      }
+
+      if (ex.modality === 'bodyweight') {
+        const lvl = ex.ladder[ex.ladderIndex || 0];
+        return {
+          name: lvl.name,
+          repRange: lvl.repRange,
+          unilateral: ex.unilateral,
+          isSwapped: false
+        };
+      }
+
+      return {
+        name: ex.name,
+        repRange: ex.repRange,
+        unilateral: ex.unilateral,
+        isSwapped: false
+      };
+    }
+
+    function getExerciseTempo(ex) {
+      if (ex.modality === 'dumbbell') {
+        if (ex.tier === 3) return [4, 2, 1];
+        if (ex.tier === 2) return [3, 2, 1];
+        return [2, 1, 1];
+      }
+      return [2, 1, 1];
     }
 
     function renderAll() {
@@ -969,20 +1183,24 @@
 
       container.innerHTML = sessionExercises.map(ex => {
         const setsCount = getEffectiveSets(ex);
-        const isBodyweight = ex.modality === 'bodyweight';
-        const displayName = isBodyweight ? ex.ladder[ex.ladderIndex].name : ex.name;
-        const repRange = isBodyweight ? ex.ladder[ex.ladderIndex].repRange : ex.repRange;
-        const levelTag = isBodyweight
-          ? `<span class="badge purple">Level ${ex.ladderIndex + 1}/${ex.ladder.length}</span>`
-          : `<span class="badge">Tier ${ex.tier}/3 • 5kg</span>`;
+        const info = getExerciseDisplayInfo(ex);
+        const tempo = getExerciseTempo(ex);
+        const isTempoActive = tempoState.activeExId === ex.id;
 
-        const activeModifierText = isBodyweight
-          ? `Target: <strong>${repRange[0]}–${repRange[1]} rep</strong> • RIR ${state.mesocycleWeek === 5 || (taper.active && ex.isLower) ? 3 : ex.targetRir}`
-          : `${ex.modifiers[ex.tier - 1]} • <strong>${repRange[0]}–${repRange[1]} rep</strong> • RIR ${state.mesocycleWeek === 5 || (taper.active && ex.isLower) ? 3 : ex.targetRir}`;
+        const levelTag = info.isSwapped
+          ? `<span class="badge warn">Variasi Alternatif</span>`
+          : ex.modality === 'bodyweight'
+            ? `<span class="badge purple">Level ${(ex.ladderIndex || 0) + 1}/${ex.ladder.length}</span>`
+            : `<span class="badge">Tier ${ex.tier}/3 • 5kg</span>`;
+
+        const targetRir = state.mesocycleWeek === 5 || (taper.active && ex.isLower) ? 3 : ex.targetRir;
+        const activeModifierText = ex.modality === 'bodyweight'
+          ? `Target: <strong>${info.repRange[0]}–${info.repRange[1]} rep</strong> • RIR ${targetRir}`
+          : `${ex.modifiers[ex.tier - 1]} • <strong>${info.repRange[0]}–${info.repRange[1]} rep</strong> • RIR ${targetRir}`;
 
         if (!currentLogs[ex.id] || currentLogs[ex.id].length !== setsCount) {
           currentLogs[ex.id] = Array.from({ length: setsCount }, () => ({
-            reps: repRange[0],
+            reps: info.repRange[0],
             rir: ex.targetRir,
             done: false
           }));
@@ -1009,7 +1227,7 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">${displayName}</div>
+                <div class="card-title">${info.name}</div>
                 <div class="card-sub">${activeModifierText}</div>
               </div>
               <div class="row">
@@ -1017,9 +1235,28 @@
                 <button class="btn-ghost btn-sm" onclick="toggleScience('${ex.id}')" title="Dasar Ilmiah">i</button>
               </div>
             </div>
-            <div class="row" style="margin-bottom:6px;">
-              <span class="badge success">Mulai set lagi saat HR ≤ ${hr.restTarget} bpm</span>
+
+            <div class="row space-between" style="margin-bottom:6px;">
+              <div class="row">
+                <span class="badge success">HR ≤ ${hr.restTarget} bpm</span>
+                ${info.unilateral ? `<span class="badge warn" title="Mulai dari sisi yang lebih lemah">L / R • Sisi Lemah Dulu</span>` : ''}
+              </div>
+              <div class="row">
+                <button class="btn-ghost btn-sm ${isTempoActive ? 'btn-tempo-active' : ''}" id="tempo-btn-${ex.id}" onclick="toggleTempo('${ex.id}')">
+                  ${isTempoActive ? '⏹ Stop' : `▶ Tempo ${tempo.join('-')}`}
+                </button>
+                <button class="btn-ghost btn-sm" onclick="swapExercise('${ex.id}')" title="Tukar variasi gerakan">⇄ Ganti</button>
+              </div>
             </div>
+
+            <div class="tempo-live-box ${isTempoActive ? 'active' : ''}" id="tempo-box-${ex.id}">
+              <div class="row">
+                <span class="tempo-phase-pill" id="tempo-phase-${ex.id}">TURUN • ${tempo[0]}d</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);" id="tempo-rep-${ex.id}">Rep ke-1</span>
+              </div>
+              <span style="font-size:0.74rem; color:var(--text-muted);">Pola ${tempo[0]}d Turun • ${tempo[1]}d Tahan • ${tempo[2]}d Angkat</span>
+            </div>
+
             <div class="science-note" id="sci-${ex.id}">${ex.science}</div>
             <div class="set-list">${setsHtml}</div>
           </div>
@@ -1084,11 +1321,14 @@
       if (state.history.length === 0) {
         histEl.textContent = 'Belum ada sesi selesai. Selesaikan latihan pertamamu di tab Latihan.';
       } else {
-        histEl.innerHTML = state.history.slice(0, 6).map(h => `
+        histEl.innerHTML = state.history.slice(0, 8).map(h => `
           <div style="padding:8px 0; border-bottom:1px solid var(--border);">
             <div class="row space-between">
               <strong style="color:var(--text);">Sesi ${h.session} (${h.date})</strong>
-              <span class="badge">${h.totalSets} set selesai</span>
+              <div class="row">
+                ${h.watchSummary ? `<span class="badge success">${h.watchSummary}</span>` : ''}
+                <span class="badge">${h.totalSets} set</span>
+              </div>
             </div>
             <div style="margin-top:3px; color:var(--text-muted);">${h.note}</div>
           </div>
@@ -1125,7 +1365,161 @@
       `).join('');
     }
 
+    // --- AUDIO & VISUAL TEMPO ENGINE ---
+    let audioCtx = null;
+    let tempoState = {
+      activeExId: null,
+      phaseIdx: 0,
+      secLeft: 0,
+      repCount: 1,
+      durations: [2, 1, 1],
+      interval: null
+    };
+
+    function playTempoBeep(freq = 520, durationMs = 110) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationMs / 1000);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durationMs / 1000 + 0.02);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function updateTempoDOM() {
+      const id = tempoState.activeExId;
+      if (!id) return;
+      const phaseEl = document.getElementById(`tempo-phase-${id}`);
+      const repEl = document.getElementById(`tempo-rep-${id}`);
+      if (!phaseEl || !repEl) return;
+
+      const phaseNames = ['TURUN', 'TAHAN', 'ANGKAT'];
+      const phaseClasses = ['', 'hold', 'up'];
+      phaseEl.className = `tempo-phase-pill ${phaseClasses[tempoState.phaseIdx]}`;
+      phaseEl.textContent = `${phaseNames[tempoState.phaseIdx]} • ${tempoState.secLeft}d`;
+      repEl.textContent = `Rep ke-${tempoState.repCount}`;
+    }
+
+    function toggleTempo(exId) {
+      if (tempoState.activeExId === exId) {
+        stopTempo();
+        renderWorkoutTab();
+        return;
+      }
+
+      stopTempo();
+      const ex = state.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      const durations = getExerciseTempo(ex);
+      tempoState = {
+        activeExId: exId,
+        phaseIdx: 0,
+        secLeft: durations[0],
+        repCount: 1,
+        durations,
+        interval: null
+      };
+
+      playTempoBeep(440, 130);
+      renderWorkoutTab();
+      updateTempoDOM();
+
+      tempoState.interval = setInterval(() => {
+        tempoState.secLeft -= 1;
+
+        if (tempoState.secLeft <= 0) {
+          tempoState.phaseIdx += 1;
+          if (tempoState.phaseIdx > 2) {
+            tempoState.phaseIdx = 0;
+            tempoState.repCount += 1;
+          }
+          tempoState.secLeft = tempoState.durations[tempoState.phaseIdx];
+
+          // Nada berbeda tiap pergantian fase: Turun (440Hz), Tahan (554Hz), Angkat (660Hz)
+          const freqs = [440, 554, 660];
+          playTempoBeep(freqs[tempoState.phaseIdx], 130);
+        } else {
+          // Ketukan detik halus
+          playTempoBeep(330, 45);
+        }
+
+        updateTempoDOM();
+      }, 1000);
+    }
+
+    function stopTempo() {
+      if (tempoState.interval) clearInterval(tempoState.interval);
+      tempoState.activeExId = null;
+      tempoState.interval = null;
+    }
+
+    // --- EXERCISE SWAP ---
+    function swapExercise(exId) {
+      const ex = state.exercises.find(e => e.id === exId);
+      if (!ex || !ex.alternatives || ex.alternatives.length <= 1) return;
+
+      stopTempo();
+      ex.swapIndex = ((ex.swapIndex || 0) + 1) % ex.alternatives.length;
+      delete currentLogs[ex.id];
+      saveState();
+      renderWorkoutTab();
+    }
+
+    // --- SMARTWATCH LOAD PREVIEW ---
+    function computeSmartwatchMetrics() {
+      const durInput = document.getElementById('session-duration');
+      const hrInput = document.getElementById('session-avghr');
+      const dur = durInput ? Number(durInput.value) : 0;
+      const avgHr = hrInput ? Number(hrInput.value) : 0;
+
+      if (!dur || dur <= 0) return null;
+      const hr = getHrZones(state.age);
+
+      if (avgHr && avgHr >= 50) {
+        const intensityRatio = avgHr / hr.hrMax;
+        const loadScore = Math.round(dur * intensityRatio * 10);
+        return {
+          duration: dur,
+          avgHr,
+          loadScore,
+          label: `${dur}m • ${avgHr}bpm • Load ${loadScore}`
+        };
+      }
+
+      return {
+        duration: dur,
+        avgHr: null,
+        loadScore: null,
+        label: `${dur} menit`
+      };
+    }
+
+    function updateSmartwatchPreview() {
+      const badge = document.getElementById('live-load-badge');
+      if (!badge) return;
+      const metrics = computeSmartwatchMetrics();
+      badge.textContent = metrics ? metrics.label : 'Load: —';
+      badge.className = metrics ? 'badge success' : 'badge';
+    }
+
     function switchTab(tabName, btnEl) {
+      stopTempo();
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1139,6 +1533,7 @@
     }
 
     function toggleSessionManual() {
+      stopTempo();
       state.nextSession = state.nextSession === 'A' ? 'B' : 'A';
       saveState();
       renderAll();
@@ -1157,10 +1552,11 @@
     function toggleSetDone(exId, idx, isLower) {
       const item = currentLogs[exId][idx];
       item.done = !item.done;
-      renderWorkoutTab();
       if (item.done) {
+        stopTempo();
         startTimer(isLower ? 120 : 90);
       }
+      renderWorkoutTab();
     }
 
     function completeWorkout() {
@@ -1181,7 +1577,8 @@
         });
 
         const taper = getTaperStatus();
-        if (state.mesocycleWeek < 5 && !(taper.active && ex.isLower)) {
+        const isSwapped = (ex.swapIndex || 0) > 0;
+        if (!isSwapped && state.mesocycleWeek < 5 && !(taper.active && ex.isLower)) {
           const isBw = ex.modality === 'bodyweight';
           const maxRepTarget = isBw ? ex.ladder[ex.ladderIndex].repRange[1] : ex.repRange[1];
           const allSetsCompleted = doneLogs.length === logs.length;
@@ -1204,15 +1601,19 @@
         return;
       }
 
+      const watchMetrics = computeSmartwatchMetrics();
+      const watchText = watchMetrics ? ` (${watchMetrics.label})` : '';
+
       const summaryText = upgrades.length > 0
-        ? `Target tercapai! Penyesuaian sesi berikutnya: ${upgrades.join('; ')}.`
-        : `Sesi ${state.nextSession} tercatat (${completedSetsTotal} set). Pertahankan beban & tambah repetisi bertahap menuju batas atas.`;
+        ? `Target tercapai${watchText}! Penyesuaian sesi berikutnya: ${upgrades.join('; ')}.`
+        : `Sesi ${state.nextSession} tercatat (${completedSetsTotal} set${watchText}). Pertahankan beban & tambah repetisi bertahap menuju batas atas.`;
 
       state.lastCoachSummary = summaryText;
       state.history.unshift({
         date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }),
         session: state.nextSession,
         totalSets: completedSetsTotal,
+        watchSummary: watchMetrics ? watchMetrics.label : null,
         note: upgrades.length > 0 ? upgrades.join(', ') : 'Progresi repetisi stabil'
       });
 
@@ -1223,7 +1624,15 @@
         state.mesocycleWeek = state.mesocycleWeek >= 5 ? 1 : state.mesocycleWeek + 1;
       }
 
+      // Reset input smartwatch & log set aktif
+      const durInput = document.getElementById('session-duration');
+      const hrInput = document.getElementById('session-avghr');
+      if (durInput) durInput.value = '';
+      if (hrInput) hrInput.value = '';
+      updateSmartwatchPreview();
+
       currentLogs = {};
+      stopTempo();
       stopTimer();
       saveState();
       renderAll();
@@ -1288,6 +1697,7 @@
 
     function resetAllApp() {
       if (confirm('Reset seluruh progres dan kembali ke pengaturan awal?')) {
+        stopTempo();
         localStorage.removeItem(STORAGE_KEY);
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         currentLogs = {};
@@ -1363,7 +1773,12 @@
 
     onSnapshot(userDocRef, (snap) => {
       if (snap.exists()) {
-        state = { ...DEFAULT_STATE, ...snap.data() };
+        const data = snap.data();
+        state = {
+          ...DEFAULT_STATE,
+          ...data,
+          exercises: mergeExercisesWithDefaults(data.exercises)
+        };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         renderAll();
       } else {
