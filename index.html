@@ -1394,14 +1394,10 @@
       document.getElementById('timer-display').textContent = `${m}:${s}`;
     }
 
-    // Initial Render
-    renderAll();
-  </script>
-  // Initial Render
+   // Initial Render
     renderAll();
   </script>
 
-  <!-- Tambahkan blok Firebase & Service Worker ini sebelum </body> -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -1419,17 +1415,15 @@
     const db = getFirestore(app);
     const userDocRef = doc(db, "workout_profiles", "main_user");
 
-    // Override saveState agar otomatis simpan ke LocalStorage + Cloud Firestore
     window.saveState = async function () {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       try {
         await setDoc(userDocRef, state, { merge: true });
       } catch (err) {
-        console.warn("Offline: data tersimpan di perangkat", err);
+        console.warn("Offline: tersimpan di localStorage", err);
       }
     };
 
-    // Sinkronisasi real-time antar perangkat
     onSnapshot(userDocRef, (snap) => {
       if (snap.exists()) {
         state = { ...DEFAULT_STATE, ...snap.data() };
@@ -1440,18 +1434,9 @@
       }
     });
 
-    // Daftarkan Service Worker untuk mode offline PWA
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");
     }
   </script>
-</body>
-</html>
-```[cite: 3, 4]
-
-### Langkah Cek Setelah Ditempel:
-1. Tekan **`Ctrl + S`** untuk menyimpan perubahan di `index.html`.
-2. Pastikan juga baris `<link id="dynamic-manifest" ...>` di bagian atas `<head>` sudah diganti menjadi `<link rel="manifest" href="./manifest.json" />` (karena di VS Code terlihat file `manifest.json` dan `sw.js` sudah siap di tab sebelah)[cite: 4].
-3. Jalankan lewat **Live Server** (atau setelah di-*deploy* ke GitHub Pages), coba centang satu item di tab **Gear List**, lalu *refresh* halaman **Cloud Firestore** di browser untuk memastikan dokumen `workout_profiles/main_user` langsung muncul.
 </body>
 </html>
